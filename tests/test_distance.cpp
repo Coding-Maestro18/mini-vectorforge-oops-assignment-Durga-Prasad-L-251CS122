@@ -26,7 +26,7 @@ TEST(Distance, MismatchedSizesThrow) {
 TEST(Distance, EmptyVectorsThrow) {
     for (const std::string name : {"l2", "cosine", "dot"}) {
         auto d = choose_dis(name);
-        EXPECT_THROW(d->getDistance({}, {1, 2, 3}), std::invalid_argument);
+        EXPECT_THROW(d->getDistance({}, {}), std::invalid_argument);
     }
 }
 
