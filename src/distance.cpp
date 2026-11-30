@@ -1,4 +1,4 @@
-#include "../include/vectorforge/distance.hpp"
+#include "vectorforge/distance.hpp"
 #include <cmath>
 #include <stdexcept>
 using namespace std;

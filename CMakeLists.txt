@@ -8,12 +8,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_library(vectorforge_core
         src/distance.cpp
         src/flat_index.cpp
+        src/wal.cpp
 )
 target_include_directories(vectorforge_core PUBLIC include)
 
 add_executable(vectorforge src/main.cpp
         src/flat_index.cpp
         src/wal.cpp
+        src/engine.cpp
 )
 target_link_libraries(vectorforge PRIVATE vectorforge_core)
 

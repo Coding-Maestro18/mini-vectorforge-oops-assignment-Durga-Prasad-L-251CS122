@@ -1,4 +1,4 @@
-#include<../include/vectorforge/wal.hpp>
+#include "vectorforge/wal.hpp"
 #include<sstream>
 #include<iomanip>
 #include<stdexcept>

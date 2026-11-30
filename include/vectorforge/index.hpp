@@ -16,6 +16,7 @@ public:
     virtual std::vector<SearchResult> search(const std::vector<double> &query, std::size_t k, const Distance& d) const = 0;
     virtual std::size_t size() const = 0;
     virtual ~VectorIndex() = default;
+    virtual void clear() = 0;
 };
 
 class FlatIndex : public VectorIndex {
@@ -26,4 +27,5 @@ public:
     bool remove(const std::string &id) override;
     std::vector<SearchResult> search(const std::vector<double> &query, std::size_t k, const Distance& d) const override;
     std::size_t size() const override;
+    void clear() override;
 };

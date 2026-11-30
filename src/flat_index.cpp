@@ -1,4 +1,4 @@
-#include "../include/vectorforge/index.hpp"
+#include "vectorforge/index.hpp"
 #include<algorithm>
 using namespace std;
 
@@ -27,4 +27,8 @@ vector<SearchResult> FlatIndex::search(const std::vector<double> &query, std::si
 
 size_t FlatIndex::size() const {
     return mpp.size();
+}
+
+void FlatIndex::clear() {
+    mpp.clear();
 }
