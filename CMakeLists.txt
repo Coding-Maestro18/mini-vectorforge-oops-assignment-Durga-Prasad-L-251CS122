@@ -7,10 +7,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # The CLI program
 add_library(vectorforge_core
         src/distance.cpp
+        src/flat_index.cpp
 )
 target_include_directories(vectorforge_core PUBLIC include)
 
-add_executable(vectorforge src/main.cpp)
+add_executable(vectorforge src/main.cpp
+        src/flat_index.cpp
+        src/wal.cpp
+)
 target_link_libraries(vectorforge PRIVATE vectorforge_core)
 
 # GoogleTest (downloaded automatically)
@@ -27,7 +31,6 @@ FetchContent_MakeAvailable(googletest)
 enable_testing()
 add_executable(vectorforge_tests
         tests/sanity_test.cpp
-        tests/test_distance.cpp
         tests/test_distance.cpp
 )
 target_link_libraries(vectorforge_tests PRIVATE vectorforge_core GTest::gtest_main)
