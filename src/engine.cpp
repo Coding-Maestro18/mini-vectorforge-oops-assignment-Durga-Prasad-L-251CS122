@@ -43,7 +43,7 @@ void VectorEngine::recover() {
     }
 }
 size_t VectorEngine::size() const {
-    index_->size();
+    return index_->size();
 }
 size_t VectorEngine::dimension() const {
     return dimension_;

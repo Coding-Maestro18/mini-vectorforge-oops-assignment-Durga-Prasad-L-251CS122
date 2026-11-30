@@ -9,6 +9,8 @@ add_library(vectorforge_core
         src/distance.cpp
         src/flat_index.cpp
         src/wal.cpp
+        src/engine.cpp
+        src//main.cpp
 )
 target_include_directories(vectorforge_core PUBLIC include)
 
