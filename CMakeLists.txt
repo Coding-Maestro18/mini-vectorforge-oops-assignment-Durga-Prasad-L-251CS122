@@ -10,15 +10,10 @@ add_library(vectorforge_core
         src/flat_index.cpp
         src/wal.cpp
         src/engine.cpp
-        src//main.cpp
 )
 target_include_directories(vectorforge_core PUBLIC include)
 
-add_executable(vectorforge src/main.cpp
-        src/flat_index.cpp
-        src/wal.cpp
-        src/engine.cpp
-)
+add_executable(vectorforge src/main.cpp)
 target_link_libraries(vectorforge PRIVATE vectorforge_core)
 
 # GoogleTest (downloaded automatically)
@@ -36,6 +31,7 @@ enable_testing()
 add_executable(vectorforge_tests
         tests/sanity_test.cpp
         tests/test_distance.cpp
+        tests/test_engine.cpp
 )
 target_link_libraries(vectorforge_tests PRIVATE vectorforge_core GTest::gtest_main)
 include(GoogleTest)

@@ -2,9 +2,6 @@
 #include <memory>
 #include <vector>
 #include <string>
-using namespace std;
-
-#include<bits/stdc++.h>
 
 class Distance{
     public:
@@ -27,4 +24,4 @@ class DotDistance : public Distance{
     double getDistance(const std::vector<double> &v1, const std::vector<double> &v2) const override;
 };
 
-unique_ptr<Distance> choose_dis(const std::string &kind);
+std::unique_ptr<Distance> choose_dis(const std::string &kind);
