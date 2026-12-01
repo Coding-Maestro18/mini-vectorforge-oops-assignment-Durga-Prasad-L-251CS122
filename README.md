@@ -7,7 +7,7 @@ It allows you to store vectors with unique ID, search for the closest matches us
 2. I also had no idea about the .hpp part. Never even heard of it. I learnt it and it's actually really useful.
 3. I initially used 'using namespace std' in all the .hpp files as well. But then later I found out how they worked and fixed it.
 4. I was kind of aware about pure virtual functions but had never really used or implemented them before for abstract classes and all that. Also didn't know what exactly the override keyword did.
-5. In the main engine.cpp I didn't get an idea on how to go about it and I used AI to give me some ideas and then learn about the arguments argv and argc passed onto main and how they work.
+5. In main.cpp I didn't get an idea on how to go about it and I used AI to give me some ideas and then learn about the arguments argv and argc passed onto main and how they work.
 6. I thoroughly understood how real life applications are built using abstract classes (my sister also works as dev. I never really understood her code before. Now cause of this I can atleast partially understand).
 7. Initially I didn't understand what you meant by search being independent of the distance metric type. Later I realised that the logic is independent of the metric so we have to make sure all three metrics have like the same parity(like lower values lower distances or vice-versa).
 8. I also was not aware about the CMakeLists.txt part. I understood it partially through this assignment
@@ -102,7 +102,7 @@ Each operation gets an increasing sequence number. Floating-point values are wri
 When recovering, the engine reads the log from the beginning and replays the operations in order. Malformed or incomplete lines are skipped.
 
 ## Current Limitations and Possible Improvements
-1. The current implementation uses a flat index, meaning it checks every stored vector during a search. This gives exact results, but search takes \(O(n \cdot d)\) time, where \(n\) is the number of stored vectors and \(d\) is their dimension.
+1. The current implementation uses a flat index, meaning it checks every stored vector during a search. This gives exact results, but search takes $O(n \cdot d)$ time, where \(n\) is the number of stored vectors and \(d\) is their dimension.
 2. A possible improvement would be to implement a more efficient index, such as HNSW, as another implementation of `VectorIndex`.
 3. Another limitation is that recovery replays the entire log file every time. As the log grows, recovery will take longer. This could be improved by periodically saving snapshots of the index and only replaying the log entries written after the latest snapshot.
 
